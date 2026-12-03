@@ -1,5 +1,4 @@
-# Fronte
+# Fronte (A3 Neurociências)
 
-Óculos holográfico para processos executivos e TDAH (A3 - Unisul).
-
-Site: https://gabrielsamorim.github.io/fronte/
+Site da apresentação. Para publicar no GitHub Pages, coloque os três arquivos (index.html, brain.js, propaganda.mp4) na raiz do repositório.
+Para abrir no computador sem internet não funciona: o three.js e as fontes vêm da internet.
