@@ -209,6 +209,24 @@ body.palco .hint{top:calc(env(safe-area-inset-top,0px) + 14px)}
   #bar{gap:8px}
 }
 @media (prefers-reduced-motion:reduce){.slide.on{animation:none}details.notes{transform:none}}
+
+/* ---------- tour automático das áreas (telas 3 e 4) ---------- */
+.balloon{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .35s ease}
+.balloon.on{opacity:1}
+.balloon .b-dot{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--c);box-shadow:0 0 14px 2px var(--c)}
+.balloon .b-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--c);animation:bring 1.6s ease-out infinite}
+.balloon .b-line{position:absolute;left:0;top:0;height:2px;transform-origin:0 50%;background:linear-gradient(90deg,var(--c),rgba(255,255,255,.35));opacity:.85;border-radius:2px}
+.balloon .b-pill{position:absolute;left:0;top:0;white-space:nowrap}
+.balloon .b-pop{display:block;animation:bpop .6s cubic-bezier(.2,1.6,.4,1) both}
+.balloon .b-in{display:block;position:relative;overflow:hidden;background:var(--c);color:var(--ink);font-weight:700;letter-spacing:.01em;
+  font-size:clamp(1rem,1.5vw,1.3rem);padding:10px 20px 13px;border-radius:999px;box-shadow:0 10px 34px -6px var(--c),0 0 0 3px rgba(255,255,255,.18);
+  animation:bbob 2.8s ease-in-out .6s infinite}
+.balloon .b-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--ink);opacity:.35;transform-origin:left;animation:bdrain var(--d) linear both}
+@keyframes bring{from{transform:scale(.6);opacity:1}to{transform:scale(2.6);opacity:0}}
+@keyframes bpop{0%{opacity:0;transform:translateY(-14px) scale(.6)}100%{opacity:1;transform:none}}
+@keyframes bbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes bdrain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.balloon .b-in,.balloon .b-dot::after{animation:none}}
 </style>
 </head>
 <body>
@@ -216,6 +234,7 @@ body.palco .hint{top:calc(env(safe-area-inset-top,0px) + 14px)}
   <canvas id="gl" aria-hidden="true"></canvas>
   <div class="hint">Arraste para girar o encéfalo; use + e − para aproximar</div>
   <div class="cap" id="cap"></div>
+  <div class="balloon" id="balloon" aria-live="polite"></div>
 </div>
 
 <div class="zoom" id="zoom" role="group" aria-label="Zoom do modelo 3D">
@@ -227,7 +246,7 @@ body.palco .hint{top:calc(env(safe-area-inset-top,0px) + 14px)}
 
 <section class="slide" data-id="propaganda" data-title="Propaganda">
   <h2 tabindex="-1">Intervalo comercial</h2>
-  <div class="tvbox" id="tvbox"><video id="ad" src="propaganda.mp4" controls playsinline preload="metadata"></video><button class="fsx" id="fsx" aria-label="Sair da tela cheia">✕ Sair</button></div>
+  <div class="tvbox" id="tvbox"><video id="ad" src="propaganda.mp4" controls playsinline preload="auto"></video><button class="fsx" id="fsx" aria-label="Sair da tela cheia">✕ Sair</button></div>
   <div class="fsrow"><button class="fsb" id="fsb">⛶ Tela cheia</button></div>
 </section>
 
@@ -444,6 +463,8 @@ body.palco .hint{top:calc(env(safe-area-inset-top,0px) + 14px)}
 <script>{const M=["ALEXANDER, G. E.; DELONG, M. R.; STRICK, P. L. Parallel organization of functionally segregated circuits linking basal ganglia and cortex. <i>Annual Review of Neuroscience</i>, v. 9, p. 357-381, 1986.", "ARNSTEN, A. F. T. Stress signalling pathways that impair prefrontal cortex structure and function. <i>Nature Reviews Neuroscience</i>, v. 10, n. 6, p. 410-422, 2009.", "ARON, A. R.; ROBBINS, T. W.; POLDRACK, R. A. Inhibition and the right inferior frontal cortex: one decade on. <i>Trends in Cognitive Sciences</i>, v. 18, n. 4, p. 177-185, 2014.", "BARKLEY, R. A. Behavioral inhibition, sustained attention, and executive functions: constructing a unifying theory of ADHD. <i>Psychological Bulletin</i>, v. 121, n. 1, p. 65-94, 1997.", "BOTVINICK, M. M. et al. Conflict monitoring and cognitive control. <i>Psychological Review</i>, v. 108, n. 3, p. 624-652, 2001.", "BRASIL. Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD). <i>Diário Oficial da União</i>, Brasília, DF, 15 ago. 2018.", "CORTESE, S. et al. Comparative efficacy and tolerability of medications for attention-deficit hyperactivity disorder in children, adolescents, and adults: a systematic review and network meta-analysis. <i>The Lancet Psychiatry</i>, v. 5, n. 9, p. 727-738, 2018.", "DIAMOND, A. Executive functions. <i>Annual Review of Psychology</i>, v. 64, p. 135-168, 2013.", "FRIEDMAN, N. P.; MIYAKE, A. Unity and diversity of executive functions: individual differences as a window on cognitive structure. <i>Cortex</i>, v. 86, p. 186-204, 2017.", "GOGTAY, N. et al. Dynamic mapping of human cortical development during childhood through early adulthood. <i>Proceedings of the National Academy of Sciences</i>, v. 101, n. 21, p. 8174-8179, 2004.", "HOOGMAN, M. et al. Subcortical brain volume differences in participants with attention deficit hyperactivity disorder in children and adults: a cross-sectional mega-analysis. <i>The Lancet Psychiatry</i>, v. 4, n. 4, p. 310-319, 2017.", "KIM, C. et al. Domain general and domain preferential brain regions associated with different types of task switching: a meta-analysis. <i>Human Brain Mapping</i>, v. 33, n. 1, p. 130-142, 2012.", "METZGER, S. L. et al. A high-performance neuroprosthesis for speech decoding and avatar control. <i>Nature</i>, v. 620, p. 1037-1046, 2023.", "MIYAKE, A. et al. The unity and diversity of executive functions and their contributions to complex “frontal lobe” tasks: a latent variable analysis. <i>Cognitive Psychology</i>, v. 41, n. 1, p. 49-100, 2000.", "NATIONAL INSTITUTE FOR HEALTH AND CARE EXCELLENCE (NICE). <i>24/7 EEG SubQ for epilepsy</i>. Medtech innovation briefing MIB277. London: NICE, 2021.", "POLANCZYK, G. et al. The worldwide prevalence of ADHD: a systematic review and metaregression analysis. <i>American Journal of Psychiatry</i>, v. 164, n. 6, p. 942-948, 2007.", "SHAW, P. et al. Attention-deficit/hyperactivity disorder is characterized by a delay in cortical maturation. <i>Proceedings of the National Academy of Sciences</i>, v. 104, n. 49, p. 19649-19654, 2007.", "SIMON, V. et al. Prevalence and correlates of adult attention-deficit hyperactivity disorder: meta-analysis. <i>British Journal of Psychiatry</i>, v. 194, n. 3, p. 204-211, 2009.", "TANG, J. et al. Semantic reconstruction of continuous language from non-invasive brain recordings. <i>Nature Neuroscience</i>, v. 26, n. 5, p. 858-866, 2023.", "WILLCUTT, E. G. et al. Validity of the executive function theory of attention-deficit/hyperactivity disorder: a meta-analytic review. <i>Biological Psychiatry</i>, v. 57, n. 11, p. 1336-1346, 2005.", "WILLETT, F. R. et al. A high-performance speech neuroprosthesis. <i>Nature</i>, v. 620, p. 1031-1036, 2023.", "YUSTE, R. et al. Four ethical priorities for neurotechnologies and AI. <i>Nature</i>, v. 551, p. 159-163, 2017."],D=["DESTRIEUX, C. et al. Automatic parcellation of human cortical gyri and sulci using standard anatomical nomenclature. <i>NeuroImage</i>, v. 53, n. 1, p. 1-15, 2010.", "FISCHL, B. FreeSurfer. <i>NeuroImage</i>, v. 62, n. 2, p. 774-781, 2012."],X=["AMERICAN PSYCHIATRIC ASSOCIATION. <i>Manual diagnóstico e estatístico de transtornos mentais: DSM-5-TR</i>. 5. ed. rev. Porto Alegre: Artmed, 2023.", "BRASIL. Conselho Nacional de Saúde. Resolução nº 466, de 12 de dezembro de 2012. <i>Diário Oficial da União</i>, Brasília, DF, 13 jun. 2013.", "CORTESE, S. et al. Cognitive training for attention-deficit/hyperactivity disorder: meta-analysis of clinical and neuropsychological outcomes from randomized controlled trials. <i>Journal of the American Academy of Child &amp; Adolescent Psychiatry</i>, v. 54, n. 3, p. 164-174, 2015.", "MALLOY-DINIZ, L. F. et al. Neuropsicologia das funções executivas e da atenção. In: FUENTES, D. et al. (org.). <i>Neuropsicologia: teoria e prática</i>. 2. ed. Porto Alegre: Artmed, 2014. p. 115-138.", "OS SIMPSONS. Brother’s Little Helper. Temporada 11, episódio 2. Direção: Mark Kirkland. Roteiro: George Meyer. Estados Unidos: Fox, 3 out. 1999.", "SONUGA-BARKE, E. J. S. The dual pathway model of AD/HD: an elaboration of neuro-developmental characteristics. <i>Neuroscience &amp; Biobehavioral Reviews</i>, v. 27, n. 7, p. 593-604, 2003."];const li=a=>a.map(r=>"<li>"+r+"</li>").join("");document.getElementById("refs").innerHTML=li(M);document.getElementById("refs-mod").innerHTML=li(D);document.getElementById("refs-res").innerHTML=li(X);}</script>
 <script>{
 const v=document.getElementById("ad");
+/* ao terminar a propaganda, passa sozinho para a tela seguinte (abertura) */
+v.addEventListener("ended",()=>{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});setTimeout(()=>{if(location.hash.slice(1)==="propaganda"||!location.hash)location.hash="palco-produto"},700)});
 const tog=()=>{if(v.paused){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()};
 /* no slide da propaganda, setas e espaço controlam o vídeo, não os slides */
 document.addEventListener("keydown",e=>{
@@ -790,25 +811,25 @@ if(renderer){
 
   /* cartões holográficos */
   const hudMats=[];
-  function card(title,body,x,y,z){
+  function card(title,body,x,y,z,tc){
     const c=document.createElement("canvas");c.width=640;c.height=240;const ctx=c.getContext("2d");
     const tex=new THREE.CanvasTexture(c);tex.encoding=THREE.sRGBEncoding;
     function draw(){
       ctx.clearRect(0,0,640,240);
       ctx.fillStyle="rgba(23,10,48,.82)";ctx.strokeStyle="rgba(0,214,198,.95)";ctx.lineWidth=3;
       ctx.beginPath();ctx.roundRect?ctx.roundRect(6,6,628,228,26):ctx.rect(6,6,628,228);ctx.fill();ctx.stroke();
-      ctx.fillStyle="#FFD400";ctx.font="34px Anton, Impact, sans-serif";ctx.fillText(title,34,66);
-      ctx.fillStyle="#F6F1FF";ctx.font="34px Archivo, Arial, sans-serif";
-      let line="",yy=124;for(const w of body.split(" ")){const tl=line?line+" "+w:w;if(ctx.measureText(tl).width>570){ctx.fillText(line,34,yy);line=w;yy+=44}else line=tl}
+      ctx.fillStyle=tc||"#FFD400";ctx.font="48px Anton, Impact, sans-serif";ctx.fillText(title,34,80);
+      ctx.fillStyle="#F6F1FF";ctx.font="36px Archivo, Arial, sans-serif";
+      let line="",yy=146;for(const w of body.split(" ")){const tl=line?line+" "+w:w;if(ctx.measureText(tl).width>570){ctx.fillText(line,34,yy);line=w;yy+=44}else line=tl}
       ctx.fillText(line,34,yy);tex.needsUpdate=true;
     }
     const m=new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide});
     const mesh=new THREE.Mesh(new THREE.PlaneGeometry(.6,.225),m);mesh.position.set(x,y,z);mesh.userData.hud=1;glasses.add(mesh);
     hudMats.push(m);draw();if(document.fonts)document.fonts.ready.then(draw);
   }
-  card("Agora","Tarefa da vez: fichamento",-.62,.5,.32);
-  card("Da aula","“O trabalho é até sexta” virou tarefa",.5,.62,.34);
-  card("Tempo","Faltam 20 min · próximo: abrir o PDF",0,-.44,.34);
+  card("Controle inibitório","O freio: segurar o impulso",-.62,.5,.32,"#4FA8FF");
+  card("Memória de trabalho","Segurar e usar a informação",.5,.62,.34,"#FFD400");
+  card("Flexibilidade cognitiva","Mudar de rota quando o plano muda",0,-.44,.34,"#B48CFF");
 
   /* tema */
   function applyTheme(){
@@ -847,6 +868,8 @@ if(renderer){
   const tmpC=new THREE.Color();
   let last=performance.now(),time=0;
   function frame(now){
+    /* durante a propaganda o 3D fica escondido: não desenha, para o vídeo rodar liso */
+    if(document.body.classList.contains("tv")){last=now;requestAnimationFrame(frame);return}
     const dt=Math.min(.05,(now-last)/1000);last=now;time+=reduce?0:dt;
     const k=reduce?1:1-Math.pow(.02,dt);
     if(!reduce&&!drag&&document.body.classList.contains("palco"))T.yaw+=dt*.12;
@@ -871,13 +894,83 @@ if(renderer){
     lineMat.opacity=S.sparks*.45;spkMat.opacity=S.sparks;
     if(S.sparks>.01){let p=0;curves.forEach((c,ci)=>{for(let j=0;j<SPK;j++){const t=(spkOff[ci*SPK+j]+time*.35)%1;const v=c.getPoint(t);spkPos[p++]=v.x;spkPos[p++]=v.y;spkPos[p++]=v.z}});spkG.attributes.position.needsUpdate=true}
     dustP.rotation.y=time*.01;
+    balloonFrame(camera,rig);
     renderer.render(scene,camera);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 }
 
-show();
+
+/* ---------- tour automático: uma área por vez, 20 s cada, na ordem do roteiro ---------- */
+const TOUR_MS=20000;
+const TOURS={"palco-regioes":["1","4","5","2"],"palco-profundas":["3","6","7","8","9"]};
+const balloon=document.getElementById("balloon");
+let tourSeq=null,tourIdx=0,tourTimer=null,balloonK=null,balloonTimed=false;
+const bx={x:null,y:null,px:null,py:null};const bEl={};
+function inkFor(hex){const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return (0.299*r+0.587*g+0.114*b)>150?"#14092b":"#ffffff"}
+function setBalloon(k,timed){
+  balloonK=k;balloonTimed=!!timed;
+  if(!k){balloon.classList.remove("on");return}
+  const c=REG_COLORS[+k];
+  balloon.style.setProperty("--c",c);balloon.style.setProperty("--ink",inkFor(c));balloon.style.setProperty("--d",TOUR_MS+"ms");
+  balloon.innerHTML='<span class="b-line"></span><span class="b-dot"></span><span class="b-pill"><span class="b-pop"><span class="b-in">'+REG_NAMES[+k]+(timed?'<span class="b-bar"></span>':'')+'</span></span></span>';
+  bEl.line=balloon.querySelector(".b-line");bEl.dot=balloon.querySelector(".b-dot");bEl.pill=balloon.querySelector(".b-pill");
+  if(!scene){const w=bEl.pill.offsetWidth;bEl.pill.style.transform="translate("+(innerWidth/2-w/2)+"px,24px)";bEl.line.style.display="none";bEl.dot.style.display="none"}
+  balloon.classList.add("on");
+}
+function tourStop(){clearTimeout(tourTimer);tourTimer=null;tourSeq=null}
+function tourStep(){
+  const k=tourSeq[tourIdx];capSel=k;refreshView();setBalloon(k,true);
+  tourTimer=setTimeout(()=>{tourIdx++;if(tourSeq&&tourIdx<tourSeq.length)tourStep();else{tourStop();capSel=null;refreshView();setBalloon(null)}},TOUR_MS);
+}
+function tourSync(){
+  tourStop();const seq=TOURS[order[cur]];
+  if(seq){tourSeq=seq;tourIdx=0;tourStep()}else setBalloon(null);
+}
+window.addEventListener("hashchange",tourSync);
+cap.addEventListener("click",e=>{if(!e.target.closest(".leg"))return;tourStop();setBalloon(capSel||null,false)});
+/* posição do balão: centro da área no 3D, projetado na tela */
+let anchors=null,brainMeshes=[];const _bb=(window.THREE?new THREE.Box3():null),_bc=(window.THREE?new THREE.Box3():null);
+const _v=(window.THREE?new THREE.Vector3():null);
+function buildAnchors(rig){
+  anchors={};brainMeshes=[];
+  rig.traverse(o=>{
+    const g=o.geometry;if(!o.isMesh||!g||!g.attributes.aRegion)return;
+    if(!g.boundingBox)g.computeBoundingBox();brainMeshes.push(o);
+    const R=g.attributes.aRegion,P=g.attributes.position,acc={};
+    for(let i=0;i<R.count;i++){const k=Math.round(R.getX(i));if(!k)continue;const a=acc[k]||(acc[k]={x:0,y:0,z:0,n:0});a.x+=P.getX(i);a.y+=P.getY(i);a.z+=P.getZ(i);a.n++}
+    if(acc[9]){/* tronco: ancora na metade de baixo, onde ele aparece abaixo do cerebelo */
+      let mn=1e9,mx=-1e9;for(let i=0;i<R.count;i++)if(Math.round(R.getX(i))===9){const y=P.getY(i);if(y<mn)mn=y;if(y>mx)mx=y}
+      const cut=mn+(mx-mn)*.45,t={x:0,y:0,z:0,n:0};
+      for(let i=0;i<R.count;i++)if(Math.round(R.getX(i))===9&&P.getY(i)<cut){t.x+=P.getX(i);t.y+=P.getY(i);t.z+=P.getZ(i);t.n++}
+      if(t.n)acc[9]=t;}
+    for(const k in acc){const a=acc[k];(anchors[k]=anchors[k]||[]).push({o,c:new THREE.Vector3(a.x/a.n,a.y/a.n,a.z/a.n),n:a.n})}
+  });
+}
+function balloonFrame(camera,rig){
+  if(!balloonK)return;
+  if(!anchors)buildAnchors(rig);
+  const list=anchors[balloonK];if(!list)return;
+  let best=null,bz=-1e9;
+  for(const it of list){it.o.updateMatrixWorld();_v.copy(it.c);it.o.localToWorld(_v);if(_v.z>bz){bz=_v.z;best=_v.clone()}}
+  best.project(camera);
+  const r=canvas.getBoundingClientRect();
+  const tx=r.left+(best.x+1)/2*r.width, ty=r.top+(1-best.y)/2*r.height;
+  /* topo do encéfalo na tela: o balão fica sempre acima dele */
+  _bb.makeEmpty();for(const m of brainMeshes){if(!m.visible)continue;_bc.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld);_bb.union(_bc)}
+  let top=1e9;for(let c=0;c<8;c++){_v.set(c&1?_bb.max.x:_bb.min.x,c&2?_bb.max.y:_bb.min.y,c&4?_bb.max.z:_bb.min.z).project(camera);const y=r.top+(1-_v.y)/2*r.height;if(y<top)top=y}
+  const pw=bEl.pill.offsetWidth||200,ph=bEl.pill.offsetHeight||48;
+  let py=Math.max(10,top-ph-18);
+  let px=Math.min(Math.max(tx-pw/2,16),innerWidth-pw-16);
+  if(bx.x===null){bx.x=tx;bx.y=ty;bx.px=px;bx.py=py}else{const k=.18;bx.x+=(tx-bx.x)*k;bx.y+=(ty-bx.y)*k;bx.px+=(px-bx.px)*k;bx.py+=(py-bx.py)*k}
+  bEl.pill.style.transform="translate("+bx.px.toFixed(1)+"px,"+bx.py.toFixed(1)+"px)";
+  bEl.dot.style.transform="translate("+bx.x.toFixed(1)+"px,"+bx.y.toFixed(1)+"px)";
+  const sx=bx.px+pw/2,sy=bx.py+ph,dx=bx.x-sx,dy=bx.y-sy,len=Math.hypot(dx,dy),ang=Math.atan2(dy,dx);
+  bEl.line.style.width=len.toFixed(1)+"px";bEl.line.style.transform="translate("+sx.toFixed(1)+"px,"+sy.toFixed(1)+"px) rotate("+ang+"rad)";
+}
+
+show(); tourSync();
 if(scene)applyView(currentView());
 })();
 </script>
