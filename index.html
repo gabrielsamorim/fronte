@@ -1009,22 +1009,29 @@ if(scene)applyView(currentView());
 {
 const C=(x,y,r,f)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"/>';
 const TEAM=[
- {n:"Larissa",p:"Abertura",c:"#00d6c6",skin:"#b07a55",shirt:"#4a3226",hair:"#2b2220",style:"bun"},
- {n:"Gabriel",p:"As regiões",c:"#ffd400",bg:"#7b1e34",bgo:.75,skin:"#e2b59c",shirt:"#16161c",hair:"#3a2a22",style:"quiff",beard:1},
+ {n:"Larissa",p:"Abertura",c:"#00d6c6",skin:"#b07a55",shirt:"#4a3226",hair:"#2b2220",style:"afro"},
+ {n:"Gabriel",p:"Áreas envolvidas",c:"#ffd400",bg:"#7b1e34",bgo:.75,skin:"#e2b59c",shirt:"#16161c",hair:"#3a2a22",style:"quiff",beard:1},
  {n:"Manu",p:"Estruturas profundas",c:"#ff2a9d",skin:"#e8bfa0",shirt:"#7a1026",hair:"#2a1a17",style:"wavy",glasses:"rect",lips:1},
- {n:"Fernanda",p:"O artigo",c:"#ff7a00",skin:"#f2cdb4",shirt:"#ffffff",hair:"#b5482a",style:"long",glasses:"round"},
- {n:"Débora",p:"O chip e a ética",c:"#8b5cf6",skin:"#8d5a3b",shirt:"#141016",hair:"#151012",style:"curly",short:1}
+ {n:"Fernanda",p:"Artigo",c:"#ff7a00",skin:"#f2cdb4",shirt:"#ffffff",hair:"#b5482a",style:"long",glasses:"round"},
+ {n:"Débora",p:"Chip e ética",c:"#8b5cf6",skin:"#8d5a3b",shirt:"#141016",hair:"#151012",style:"curly",short:1}
 ];
 function hairBack(m){const h=m.hair;
  if(m.style==="long")return '<path d="M50 92 Q48 30 100 36 Q152 30 150 92 L160 228 Q100 244 40 228 Z" fill="'+h+'"/>';
  if(m.style==="wavy")return '<path d="M50 92 Q46 28 100 34 Q154 28 150 92 Q160 130 152 160 Q164 196 150 230 Q100 246 50 230 Q36 196 48 160 Q40 130 50 92 Z" fill="'+h+'"/><path d="M140 60 Q160 110 150 150 Q164 190 148 226 L138 226 Q150 188 138 150 Q148 108 130 66 Z" fill="#c0182b"/>';
  if(m.style==="curly")return [[56,100,24],[144,100,24],[52,132,22],[148,132,22],[60,64,24],[140,64,24],[100,44,30],[78,48,24],[122,48,24],[62,154,16],[138,154,16]].map(a=>C(a[0],a[1],a[2],h)).join("");
+ if(m.style==="afro"){const G=["#8f8a85","#b9b4ae"];let o="";
+   for(let k=0;k<26;k++){const a=k/26*Math.PI*2,r=58+(k%3)*4;o+=C(100+Math.cos(a)*r*1.02,82+Math.sin(a)*r*.88,17+(k%4)*2,h)}
+   o+=C(100,80,60,h);
+   const curl=(x,y,r,c)=>'<path d="M'+(x-r)+' '+y+' a'+r+' '+r+' 0 1 1 '+(r*1.4).toFixed(1)+' '+(r*.9).toFixed(1)+'" fill="none" stroke="'+c+'" stroke-width="2.6" stroke-linecap="round"/>';
+   [[62,40,6,0],[76,30,5,1],[90,26,5,0],[140,50,6,1],[52,66,5,0],[150,92,5,1],[124,22,5,0],[46,100,5,1],[70,46,4,1]].forEach(g=>{o+=curl(g[0],g[1],g[2],G[g[3]])});
+   return o;}
  if(m.style==="bun")return [[60,82,22],[140,82,22],[70,52,24],[130,52,24],[100,42,26]].map(a=>C(a[0],a[1],a[2],h)).join("")+C(100,14,19,h)+C(88,10,9,h)+C(112,10,9,h)+C(100,2,9,h);
  return "";}
 function hairFront(m){const h=m.hair;
  if(m.style==="long")return '<path d="M56 94 Q56 44 104 44 Q142 46 148 84 Q122 62 94 66 Q70 72 56 94 Z" fill="'+h+'"/>';
  if(m.style==="wavy")return '<path d="M55 92 Q54 44 100 42 Q146 44 146 92 Q132 64 104 62 Q86 62 74 74 Q64 82 55 92 Z" fill="'+h+'"/><path d="M128 50 Q146 62 146 90 Q138 70 124 60 Z" fill="#c0182b"/>';
  if(m.style==="curly")return [[66,64,11],[80,56,11],[94,52,11],[108,52,11],[122,56,11],[136,64,11]].map(a=>C(a[0],a[1],a[2],h)).join("");
+ if(m.style==="afro")return [[62,66,11],[76,57,11],[91,52,11],[106,51,11],[121,54,11],[135,61,11],[146,72,9]].map(a=>C(a[0],a[1],a[2],h)).join("")+'<g fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M80 52 a5 5 0 1 1 7 3" stroke="#b9b4ae"/><path d="M114 50 a4 4 0 1 1 6 3" stroke="#8f8a85"/><path d="M66 60 a4 4 0 1 1 6 2" stroke="#c4bfb9"/></g>';
  if(m.style==="bun")return [[68,64,10],[82,57,10],[97,54,10],[112,55,10],[126,59,10],[138,67,9]].map(a=>C(a[0],a[1],a[2],h)).join("")+C(92,52,8,"#8e8a86")+C(102,50,6,"#a8a4a0");
  if(m.style==="toon"){
    const tuft=(x,y,a,L,w,cu)=>{const r=a*Math.PI/180,dx=Math.cos(r),dy=Math.sin(r),px=-dy,py=dx,f=v=>v.toFixed(1);
@@ -1053,7 +1060,7 @@ function avatar(m,i){
  const sc=m.short?.92:1;
  const mouth=m.lips?'<path d="M88 121 Q100 131 112 121 Q100 125 88 121 Z" fill="#b3122e"/>':(m.beard?'<path d="M86 121 Q100 134 114 121 Z" fill="#fff" stroke="#5a2a20" stroke-width="2"/>':'<path d="M87 120 Q100 131 113 120" fill="none" stroke="#5a2a20" stroke-width="3" stroke-linecap="round"/>');
  const beard=m.beard?'<path d="M84 117 Q100 110 116 117 Q100 113 84 117 Z" fill="'+m.hair+'"/><path d="M94 134 Q100 142 106 134 Q100 137 94 134 Z" fill="'+m.hair+'"/>':'';
- const lat=m.style==="bun"?C(56,112,3,"#e8c15a")+C(144,112,3,"#e8c15a"):"";
+ const lat=(m.style==="bun"||m.style==="afro")?C(56,112,3,"#e8c15a")+C(144,112,3,"#e8c15a"):"";
  return '<div class="mate" role="listitem" style="--c:'+m.c+';--dl:'+(-i*.6)+'s"><svg viewBox="0 0 200 262" aria-hidden="true">'+
   '<ellipse cx="100" cy="252" rx="62" ry="9" fill="rgba(0,0,0,.35)"/>'+
   '<circle cx="100" cy="128" r="94" fill="'+(m.bg||m.c)+'" opacity="'+(m.bgo||.16)+'"/>'+
